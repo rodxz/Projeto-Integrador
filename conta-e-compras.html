@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <title>Minhas Compras - Instrumentos & Aulas</title>
+    <style>
+        /* === ESTILO BASE MARKETPLACE === */
+        :root {
+            --primary-color: #ff6b00;
+            --primary-dark: #e55f00;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --light-gray: #f1f1f1;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header, nav, section, footer, .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 1rem;
+        }
+
+        /* === NAVEGAÇÃO === */
+        .navbar-site {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-container ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-container ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar-container ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .search-container input, 
+        .search-container select {
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        /* === MENSAGEM CARRINHO VAZIO === */
+        .carrinho-vazio {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+
+        .carrinho-vazio h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .carrinho-vazio p {
+            margin-bottom: 2rem;
+            color: #666;
+        }
+
+        /* === BOTÕES === */
+        button, .btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* === ACESSIBILIDADE: REALCE DE TEXTO === */
+        .palavra-destacada {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            transition: all 0.3s ease-in-out;
+            background-color: rgba(255, 107, 0, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* === CORES ESPECIAIS === */
+        #Cor-laranja, #cor-laranja {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        #verde {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* === RESPONSIVIDADE === */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-container {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .search-container input,
+            .search-container select,
+            .search-container button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com navegação -->
+    <header class="navbar-site">
+        <nav class="navbar-container">
+            <a href="index.html" class="navbar-logo">Instrumentos & Aulas</a>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar...">
+                <select id="FilterSelect">
+                    <option value="Todos">Todos</option>
+                    <option value="Piano">Piano</option>
+                    <option value="Gaita">Gaita</option>
+                    <option value="Flauta">Flauta</option>
+                    <option value="Pandeiro">Pandeiro</option>
+                    <option value="Video Aulas">Video Aulas</option>
+                </select>
+                <button onclick="executarPesquisa()">Buscar</button>
+            </div>
+            <ul>
+                <li><a href="conta-e-compras.html">Minhas Compras</a></li>
+                <li><a href="conta-e-compras.html">Perfil</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção de carrinho vazio -->
+    <section>
+        <div class="carrinho-vazio">
+            <h2>Você ainda não tem itens no seu carrinho</h2>
+            <p>Explore nossa seleção de instrumentos e aulas para encontrar o que você precisa!</p>
+            <a href="index.html" class="btn">Continuar Comprando</a>
+        </div>
+    </section>
+
+    <script>
+        function executarPesquisa() {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("searchInput").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                executarPesquisa();
+            }
+        });
+    </script>
+
+    <script>
+        // Função que lê o texto
+        function lerTexto(texto) {
+          const sintese = window.speechSynthesis;
+          if (sintese.speaking) sintese.cancel();
+
+          const fala = new SpeechSynthesisUtterance(texto);
+          fala.lang = "pt-BR";
+          fala.rate = 1;
+          sintese.speak(fala);
+        }
+
+        // Seleciona todas as palavras e elementos de texto
+        document.addEventListener("DOMContentLoaded", () => {
+          const elementos = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, a, label, button, li, span, div");
+
+          elementos.forEach(el => {
+            el.addEventListener("mouseenter", () => {
+              el.classList.add("palavra-destacada");
+              lerTexto(el.innerText);
+            });
+            el.addEventListener("mouseleave", () => {
+              el.classList.remove("palavra-destacada");
+              window.speechSynthesis.cancel();
+            });
+          });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <title>Perfil - Instrumentos & Aulas</title>
+    <style>
+        /* === ESTILO BASE MARKETPLACE === */
+        :root {
+            --primary-color: #ff6b00;
+            --primary-dark: #0a0a0a;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --light-gray: #f1f1f1;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header, nav, section, footer, .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 1rem;
+        }
+
+        /* === NAVEGAÇÃO === */
+        .navbar-site {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-container ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-container ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar-container ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .search-container input, 
+        .search-container select {
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        /* === FORMULÁRIOS === */
+        .form-section {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .form-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-buttons button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .form-buttons button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-google {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-google:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-facebook {
+            background-color: #3b5998;
+            color: white;
+            border: none;
+        }
+
+        .btn-facebook:hover {
+            background-color: #344e86;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+
+        .divider span {
+            background-color: white;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .form-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* === BOTÕES === */
+        button, .btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            background-color: var(--primary-dark);
+            color: whitesmoke;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: #f1f4f7;
+        }
+
+        .btn-secondary:hover {
+            background-color: #081724;
+        }
+
+        /* === MENSAGENS === */
+        .mensagem-sucesso {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* === ACESSIBILIDADE: REALCE DE TEXTO === */
+        .palavra-destacada {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            transition: all 0.3s ease-in-out;
+            background-color: rgba(241, 237, 233, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* === CORES ESPECIAIS === */
+        #Cor-laranja, #cor-laranja {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        #verde {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* === RESPONSIVIDADE === */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-container {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .search-container input,
+            .search-container select,
+            .search-container button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .form-links {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com navegação -->
+    <header class="navbar-site">
+        <nav class="navbar-container">
+            <a href="index.html" class="navbar-logo">Instrumentos & Aulas</a>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar...">
+                <select id="FilterSelect">
+                    <option value="Todos">Todos</option>
+                    <option value="Piano">Piano</option>
+                    <option value="Gaita">Gaita</option>
+                    <option value="Flauta">Flauta</option>
+                    <option value="Pandeiro">Pandeiro</option>
+                    <option value="Video Aulas">Video Aulas</option>
+                </select>
+                <button onclick="executarPesquisa()">Buscar</button>
+            </div>
+            <ul>
+                <li><a href="conta-e-compras.html">Minhas Compras</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção de formulário de login/cadastro -->
+    <section>
+        <div class="form-section" id="formulario-principal">
+            <h2>Acesse sua conta</h2>
+            
+            <div class="form-buttons">
+                <button class="btn-google">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMTcuNiA5LjJsLS4xLTEuOEg5djMuNGg0LjhDMTMuNiAxMiAxMyAxMyAxMiAxMy42djIuMmgzYTguOCA4LjggMCAwIDAgMi42LTYuNnoiIGZpbGw9IiM0Mjg1RjQiIGZpbGwtcnVsZT0ibm9uemVybyIvPjxwYXRoIGQ9Ik05IDE4YzIuNCAwIDQuNS0uOCA2LTIuMmwtMy0yLjJhNS40IDUuNCAwIDAgMS04LTIuOUgxVjEzYTkgOSAwIDAgMCA4IDV6IiBmaWxsPSIjMzRBODUzIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48cGF0aCBkPSJNNCAxMC43YTUuNCA1LjQgMCAwIDEgMC0zLjRWNUgxYTkgOSAwIDAgMCAwIDhsMy0yLjN6IiBmaWxsPSIjRkJCQzA1IiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48cGF0aCBkPSJNOSAzLjZjMS4zIDAgMi41LjQgMy40IDEuM0wxNSAyLjNBOSA5IDAgMCAwIDEgNWwzIDIuNGE1LjQgNS40IDAgMCAxIDUtMy43eiIgZmlsbD0iI0VBNDMzNSIgZmlsbC1ydWxlPSJub256ZXJvIi8+PHBhdGggZD0iTTAgMGgxOHYxOEgweiIvPjwvZz48L3N2Zz4=" alt="Google">
+                    Continuar com Google
+                </button>
+                <button class="btn-facebook">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI0IDEyLjA3MzdDMjQgNS40MDUzNyAxOC42MjUgMCAxMiAwQzUuMzc1IDAgMCA1LjQwNTM3IDAgMTIuMDczN0MwIDE4LjEwMTYgNC4zODgyODEgMjMuMDk2OSAxMC4xMjUgMjMuOTI1OFYxNS41Njg0SDcuMDc4MTJ1LTMuNDk0OTlIMTAuMTI1VjkuODU5MzdDMTAuMTI1IDYuODIyMTIgMTEuOTE2IDQuODE2NDEgMTUuNDc4MSA0LjgxNjQxQzE2LjkwNjIgNC44MTY0MSAxOC40MjE5IDUuMDE3NTggMTguNDIxOSA1LjAxNzU4VjcuNTY2NDFIMTYuNzk2OUMxNS4xNzE5IDcuNTY2NDEgMTQuNjI1IDguNjMzNzUgMTQuNjI1IDkuNzI0MjJWMTIuMDczN0gxOC4yNjU2TDE3LjY3MTkgMTUuNTY4NEgxNC42MjVWMjMuOTI1OEMyMC4zNjE3IDIzLjA5NjkgMjQgMTguMTAxNiAyNCAxMi4wNzM3WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" alt="Facebook">
+                    Continuar com Facebook
+                </button>
+            </div>
+
+            <div class="divider">
+                <span>ou</span>
+            </div>
+
+            <div class="form-links">
+                <a href="login.html" class="btn btn-secondary">Já é cadastrado? Faça login</a>
+                <a href="cadastro.html" class="btn btn-secondary">Não é cadastrado? Cadastre-se</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function executarPesquisa() {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("searchInput").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                executarPesquisa();
+            }
+        });
+    </script>
+
+    <script>
+        // Função que lê o texto
+        function lerTexto(texto) {
+          const sintese = window.speechSynthesis;
+          if (sintese.speaking) sintese.cancel();
+
+          const fala = new SpeechSynthesisUtterance(texto);
+          fala.lang = "pt-BR";
+          fala.rate = 1;
+          sintese.speak(fala);
+        }
+
+        // Seleciona todas as palavras e elementos de texto
+        document.addEventListener("DOMContentLoaded", () => {
+          const elementos = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, a, label, button, li, span, div");
+
+          elementos.forEach(el => {
+            el.addEventListener("mouseenter", () => {
+              el.classList.add("palavra-destacada");
+              lerTexto(el.innerText);
+            });
+            el.addEventListener("mouseleave", () => {
+              el.classList.remove("palavra-destacada");
+              window.speechSynthesis.cancel();
+            });
+          });
+        });
+    </script>
+</body>
+</html>

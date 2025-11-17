@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <title>Instrumentos & Aulas - Marketplace</title>
+    <style>
+        /* === ESTILO BASE MARKETPLACE === */
+        :root {
+            --primary-color: #ff6b00;
+            --primary-dark: #e55f00;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --light-gray: #f1f1f1;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header, nav, section, footer, .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 1rem;
+        }
+
+        /* === NAVEGAÇÃO === */
+        .navbar-site {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .navbar-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar-container ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-container ul li a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .navbar-container ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .search-container input, 
+        .search-container select {
+            padding: 0.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+        }
+
+        /* === PRODUTOS === */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem 1rem;
+        }
+
+        .produto {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .produto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .produto-imagem {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .produto-info {
+            padding: 1rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .produto .nome {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .produto .Preco {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .produto .Frete {
+            color: #28a745;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* === FORMULÁRIOS === */
+        .form-section {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .login-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-buttons button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .login-buttons button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-google {
+            background-color: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-google:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-facebook {
+            background-color: #3b5998;
+            color: white;
+            border: none;
+        }
+
+        .btn-facebook:hover {
+            background-color: #344e86;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+
+        .divider span {
+            background-color: white;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* === PÁGINA DE PRODUTO === */
+        .produto-detalhe {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .produto-galeria img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .produto-info-detalhe {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .produto-info-detalhe h2 {
+            margin-top: 0;
+            color: var(--text-color);
+        }
+
+        .produto-info-detalhe .preco {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .produto-info-detalhe ul {
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .produto-info-detalhe ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .produto-acoes {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* === BOTÕES === */
+        button, .btn {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .btn:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* === VÍDEOS === */
+        .videos-section {
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .videos-section h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .videos-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .video-item {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s;
+        }
+
+        .video-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-item img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        /* === ACESSIBILIDADE: REALCE DE TEXTO === */
+        .palavra-destacada {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            transition: all 0.3s ease-in-out;
+            background-color: rgba(255, 107, 0, 0.1);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* === CORES ESPECIAIS === */
+        #Cor-laranja, #cor-laranja {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        #verde {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* === RESPONSIVIDADE === */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-container {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .search-container input,
+            .search-container select,
+            .search-container button {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .produto-detalhe {
+                grid-template-columns: 1fr;
+            }
+
+            .login-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com navegação -->
+    <header class="navbar-site">
+        <nav class="navbar-container">
+            <a href="index.html" class="navbar-logo">Instrumentos & Aulas</a>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Pesquisar...">
+                <select id="FilterSelect">
+                    <option value="Todos">Todos</option>
+                    <option value="Piano">Piano</option>
+                    <option value="Gaita">Gaita</option>
+                    <option value="Flauta">Flauta</option>
+                    <option value="Pandeiro">Pandeiro</option>
+                    <option value="Video Aulas">Video Aulas</option>
+                </select>
+                <button onclick="executarPesquisa()">Buscar</button>
+            </div>
+            <ul>
+                <li><a href="conta-e-compras.html">Minhas Compras</a></li>
+                <li><a href="Perfil.html">Perfil</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção de produtos -->
+    <section>
+        <h2 style="text-align: center; margin: 2rem 0 1rem;">Mais Vendidos do Mercado</h2>
+        <div class="container">
+            <div class="produto">
+                <a href="pagina-produto.html">
+                    <img class="produto-imagem" src="https://m.media-amazon.com/images/I/71QzuEy0J5L._UF1000,1000_QL80_.jpg" alt="Piano Digital">
+                    <div class="produto-info">
+                        <div class="nome">Piano de Madeira - Simples</div>
+                        <div class="Preco">R$ 1.889,00</div>
+                        <div class="Frete">Frete Grátis</div>
+                    </div>
+                </a>
+            </div>
+            <div class="produto">
+                <img class="produto-imagem" src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQ2zHN9hhXtrm-YEq6ScUynfaoLYbzqlKBkfwJ-v7C3aMZNp0h8" alt="Flauta">
+                <div class="produto-info">
+                    <div class="nome">Flauta Tranversal Prateada</div>
+                    <div class="Preco">R$ 699,00</div>
+                    <div class="Frete">Frete Grátis</div>
+                </div>
+            </div>
+            <div class="produto">
+                <img class="produto-imagem" src="https://http2.mlstatic.com/D_NQ_NP_2X_986601-MLA95936630371_102025-T.webp" alt="Gaita 8 Baixos">
+                <div class="produto-info">
+                    <div class="nome">Gaita 8 Baixos</div>
+                    <div class="Preco">R$ 1.969,00</div>
+                    <div class="Frete">Frete Grátis</div>
+                </div>
+            </div>
+            <div class="produto">
+                <img class="produto-imagem" src="https://imgs.casasbahia.com.br/1572424828/1xg.jpg?imwidth=500" alt="Pandeiro">
+                <div class="produto-info">
+                    <div class="nome">Pandeiro GOPE</div>
+                    <div class="Preco">R$ 68,00</div>
+                    <div class="Frete">Frete Grátis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de vídeos -->
+    <section class="videos-section">
+        <h3>O que você quer <span id="cor-laranja">Aprender</span> hoje?</h3>
+        <div class="videos-container">
+            <a class="video-item" href="https://www.youtube.com/watch?v=W5B1oI58XWo" target="_blank">
+                <img src="https://img.youtube.com/vi/W5B1oI58XWo/0.jpg" alt="Thumbnail do vídeo">
+            </a>
+            <a class="video-item" href="https://www.youtube.com/watch?v=YAVVBlp0WZQ" target="_blank">
+                <img src="https://img.youtube.com/vi/YAVVBlp0WZQ/0.jpg" alt="Thumbnail do vídeo 2">
+            </a>
+            <a class="video-item" href="https://www.youtube.com/watch?v=hKYoDVZIevY" target="_blank">
+                <img src="https://img.youtube.com/vi/hKYoDVZIevY/0.jpg" alt="Thumbnail do vídeo 3">
+            </a>
+            
+        </div>
+    </section>
+
+    <script>
+        function executarPesquisa() {
+            const searchInput = document.getElementById("searchInput").value.toLowerCase();
+            const produtos = document.querySelectorAll(".produto");
+
+            produtos.forEach(produto => {
+                const nomeProduto = produto.querySelector(".nome").textContent.toLowerCase();
+                if (nomeProduto.includes(searchInput)) {
+                    produto.style.display = "block";
+                } else {
+                    produto.style.display = "none";
+                }
+            });
+        }
+
+        document.getElementById("searchInput").addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                executarPesquisa();
+            }
+        });
+    </script>
+
+    <script>
+        // Função que lê o texto
+        function lerTexto(texto) {
+          const sintese = window.speechSynthesis;
+          if (sintese.speaking) sintese.cancel();
+
+          const fala = new SpeechSynthesisUtterance(texto);
+          fala.lang = "pt-BR";
+          fala.rate = 1;
+          sintese.speak(fala);
+        }
+
+        // Seleciona todas as palavras e elementos de texto
+        document.addEventListener("DOMContentLoaded", () => {
+          const elementos = document.querySelectorAll("p, h1, h2, h3, h4, h5, h6, a, label, button, li, span, div");
+
+          elementos.forEach(el => {
+            el.addEventListener("mouseenter", () => {
+              el.classList.add("palavra-destacada");
+              lerTexto(el.innerText);
+            });
+            el.addEventListener("mouseleave", () => {
+              el.classList.remove("palavra-destacada");
+              window.speechSynthesis.cancel();
+            });
+          });
+        });
+    </script>
+</body>
+</html>
